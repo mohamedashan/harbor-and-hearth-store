@@ -32,3 +32,8 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project boundaries, review work
 ## License
 
 Released under the MIT License. See `LICENSE`.
+
+
+## Current storefront notes
+
+The prototype now explains its focused collection, maker relationships, packaging, delivery availability, and support options. Checkout and contact forms use native HTML fields and remain suitable for a static demo.

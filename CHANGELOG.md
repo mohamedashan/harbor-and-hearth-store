@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-02
+- Added clearer collection, maker, packaging, and delivery content.
+- Expanded checkout and support forms with optional contact details.
+- Added ordering, tracking, and care FAQ entries.
+- Improved the not-found page with direct recovery paths.
+
 ## 2026-11-17
 - Added local preview and maintenance guidance for contributors.
 - Improved checkout table semantics, delivery fields, and support requests.
