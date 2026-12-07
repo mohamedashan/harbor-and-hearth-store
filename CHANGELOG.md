@@ -1,4 +1,11 @@
 # Changelog
+## 2026-12-07
+- Added catalogue availability notes and item labels.
+- Added gift wrapping and recipient preferences to checkout.
+- Added support consent and clearer response guidance.
+- Added delivery timeline and return-condition reminders.
+- Added a maker-question prompt to the brand story.
+
 ## 2026-12-02
 - Added clearer collection, maker, packaging, and delivery content.
 - Expanded checkout and support forms with optional contact details.
