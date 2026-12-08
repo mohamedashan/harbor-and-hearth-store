@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-08
+- Added a simple gift guide and gift-friendly catalogue anchor.
+- Added product finish, delivery, packaging, and sourcing details.
+- Added checkout, support, and payment-prototype guidance.
+- Added a sitemap recovery link to the not-found page.
+
 ## 2026-12-07
 - Added catalogue availability notes and item labels.
 - Added gift wrapping and recipient preferences to checkout.

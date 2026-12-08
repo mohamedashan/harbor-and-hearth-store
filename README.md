@@ -37,3 +37,8 @@ Released under the MIT License. See `LICENSE`.
 ## Current storefront notes
 
 The prototype now explains its focused collection, maker relationships, packaging, delivery availability, and support options. Checkout and contact forms use native HTML fields and remain suitable for a static demo.
+
+
+## Gift-friendly browsing
+
+The home page and catalogue include a small gift guide. Checkout supports gift wrapping, recipient details, and delivery preferences while keeping the site a static prototype with no payment processing.
