@@ -42,3 +42,8 @@ The prototype now explains its focused collection, maker relationships, packagin
 ## Gift-friendly browsing
 
 The home page and catalogue include a small gift guide. Checkout supports gift wrapping, recipient details, and delivery preferences while keeping the site a static prototype with no payment processing.
+
+
+## Recent improvements
+
+The storefront now gives visitors more guidance before ordering, connects care details to the FAQ, and captures optional context for gifts and support requests without adding scripts or a backend.

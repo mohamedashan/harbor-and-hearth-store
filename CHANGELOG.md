@@ -1,4 +1,11 @@
 # Changelog
+## 2026-12-09
+- Added seasonal ordering and product-selection guidance.
+- Connected product care information to the FAQ.
+- Added gift occasion, request timing, and delivery-detail fields.
+- Added combined-order and small-batch guidance.
+- Improved not-found recovery with order help.
+
 ## 2026-12-08
 - Added a simple gift guide and gift-friendly catalogue anchor.
 - Added product finish, delivery, packaging, and sourcing details.
