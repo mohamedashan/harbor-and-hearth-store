@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-11
+- Added care, budget, pairing, and delivery-planning guidance.
+- Added optional order, callback, and gift-wrapping preferences.
+- Added repair-first messaging and care-focused recovery links.
+
 ## 2026-12-09
 - Added seasonal ordering and product-selection guidance.
 - Connected product care information to the FAQ.

@@ -47,3 +47,8 @@ The home page and catalogue include a small gift guide. Checkout supports gift w
 ## Recent improvements
 
 The storefront now gives visitors more guidance before ordering, connects care details to the FAQ, and captures optional context for gifts and support requests without adding scripts or a backend.
+
+
+## Recent guidance
+
+The storefront now gives visitors clearer ways to choose, gift, care for, and plan around Harbor & Hearth pieces while staying a simple semantic HTML prototype.
