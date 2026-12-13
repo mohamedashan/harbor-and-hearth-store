@@ -1,0 +1,161 @@
+(() => {
+  const body = document.body;
+  const header = document.querySelector("header");
+  const nav = document.querySelector('nav[aria-label="Primary navigation"]');
+  const footer = document.querySelector("footer");
+  const main = document.querySelector("main");
+  const storageKey = "harbor-hearth-cart-count";
+
+  body.classList.add("storefront-page");
+  if (header) header.classList.add("site-header");
+  if (footer) footer.classList.add("site-footer");
+  if (main) {
+    main.querySelectorAll(":scope > section, :scope > aside").forEach((section, index) => {
+      section.classList.add("reveal");
+      section.style.animationDelay = `${Math.min(index, 6) * 55}ms`;
+    });
+  }
+
+  if (header && nav) {
+    nav.classList.add("primary-nav");
+    nav.querySelectorAll("a").forEach((link) => link.classList.add("nav-link"));
+    [...nav.childNodes].forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.includes("|")) node.remove();
+    });
+
+    const menuButton = document.createElement("button");
+    menuButton.className = "menu-toggle";
+    menuButton.type = "button";
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-controls", nav.id || "primary-navigation");
+    menuButton.textContent = "Menu";
+    nav.id = nav.id || "primary-navigation";
+
+    const actions = document.createElement("div");
+    actions.className = "header-actions";
+    actions.innerHTML = '<button class="icon-button theme-toggle" type="button" aria-label="Switch color theme">◐</button>';
+    header.append(menuButton, actions);
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "Close" : "Menu";
+    });
+
+    const themeButton = actions.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItem("harbor-hearth-theme");
+    if (savedTheme) body.dataset.theme = savedTheme;
+    themeButton.addEventListener("click", () => {
+      const nextTheme = body.dataset.theme === "night" ? "day" : "night";
+      if (nextTheme === "day") delete body.dataset.theme;
+      else body.dataset.theme = nextTheme;
+      localStorage.setItem("harbor-hearth-theme", nextTheme);
+      themeButton.setAttribute("aria-label", `Switch to ${nextTheme === "night" ? "day" : "night"} theme`);
+    });
+  }
+
+  const brand = header?.querySelector("header > p") || header?.querySelector("p");
+  if (brand) brand.classList.add("brand");
+
+  if (footer) {
+    footer.querySelectorAll('nav[aria-label="Footer navigation"] a').forEach((link) => {
+      link.classList.add("footer-link");
+    });
+  }
+
+  function getCartCount() {
+    return Number(localStorage.getItem(storageKey) || 0);
+  }
+
+  function updateCartLinks() {
+    const count = getCartCount();
+    document.querySelectorAll('a[href="checkout.html"]').forEach((link) => {
+      if (link.closest("footer")) return;
+      if (!link.dataset.originalLabel) link.dataset.originalLabel = link.textContent.trim();
+      const label = link.dataset.originalLabel;
+      if (/cart/i.test(label)) link.textContent = `Cart (${count})`;
+    });
+  }
+
+  function showToast(message) {
+    const existing = document.querySelector(".toast");
+    if (existing) existing.remove();
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+    document.body.append(toast);
+    window.setTimeout(() => toast.remove(), 2800);
+  }
+
+  document.querySelectorAll('a[href="checkout.html"]').forEach((link) => {
+    if (link.closest("nav") || link.closest("footer")) return;
+    link.addEventListener("click", (event) => {
+      const label = link.textContent.toLowerCase();
+      if (label.includes("checkout") || label.includes("cart")) return;
+      event.preventDefault();
+      localStorage.setItem(storageKey, String(getCartCount() + 1));
+      updateCartLinks();
+      showToast("Added to your basket. You can review it at checkout.");
+    });
+  });
+  updateCartLinks();
+
+  if (location.pathname.endsWith("products.html")) {
+    const title = main?.querySelector("h1");
+    if (title) {
+      const toolbar = document.createElement("div");
+      toolbar.className = "filter-bar";
+      toolbar.innerHTML = '<label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"><button class="filter-chip is-active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="available">Available</button>';
+      title.after(toolbar);
+      const items = [...main.querySelectorAll("li[id]")];
+      const search = toolbar.querySelector("#product-search");
+      const chips = toolbar.querySelectorAll("[data-filter]");
+      const filterItems = () => {
+        const query = search.value.trim().toLowerCase();
+        const filter = toolbar.querySelector(".is-active")?.dataset.filter || "all";
+        items.forEach((item) => {
+          const matchesText = item.textContent.toLowerCase().includes(query);
+          const matchesFilter = filter === "all" || item.textContent.toLowerCase().includes(filter);
+          item.classList.toggle("is-hidden", !(matchesText && matchesFilter));
+        });
+      };
+      search.addEventListener("input", filterItems);
+      chips.forEach((chip) => chip.addEventListener("click", () => {
+        chips.forEach((button) => button.classList.remove("is-active"));
+        chip.classList.add("is-active");
+        filterItems();
+      }));
+    }
+  }
+
+  if (location.pathname.endsWith("faq.html")) {
+    const title = main?.querySelector("h1");
+    if (title) {
+      const search = document.createElement("input");
+      search.type = "search";
+      search.id = "faq-search";
+      search.placeholder = "Search questions...";
+      search.setAttribute("aria-label", "Search frequently asked questions");
+      title.after(search);
+      search.style.margin = "1rem 0";
+      search.addEventListener("input", () => {
+        const query = search.value.toLowerCase();
+        main.querySelectorAll("details").forEach((item) => item.classList.toggle("is-hidden", !item.textContent.toLowerCase().includes(query)));
+      });
+    }
+  }
+
+  document.querySelectorAll("form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const feedback = document.createElement("p");
+      feedback.className = "form-feedback";
+      feedback.setAttribute("role", "status");
+      feedback.textContent = "Thanks — your request is ready for our team. This static demo does not send data, but the form was filled correctly.";
+      const oldFeedback = form.querySelector(".form-feedback");
+      if (oldFeedback) oldFeedback.remove();
+      form.append(feedback);
+    });
+  });
+})();

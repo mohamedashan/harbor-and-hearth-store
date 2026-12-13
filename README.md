@@ -57,3 +57,8 @@ The storefront now gives visitors clearer ways to choose, gift, care for, and pl
 ## Current guidance
 
 Visitors can now browse by room, understand how small-batch pieces are checked, and share practical delivery or support preferences through the existing static forms.
+
+
+## UI and interactions
+
+The storefront now includes a responsive shared design system in `styles.css` and a dependency-free interaction layer in `app.js`. Visitors can use the mobile menu, switch themes, search the collection and FAQ, add items to a local basket count, and receive clear static-form feedback.

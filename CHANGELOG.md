@@ -1,5 +1,11 @@
 # Changelog
 ## 2026-12-13
+- Added a warm responsive visual system with shared CSS across every page.
+- Added mobile navigation, day/night theme switching, and animated content reveals.
+- Added product search/filtering, FAQ search, basket count feedback, and static form confirmations.
+- Preserved semantic HTML, keyboard focus states, reduced-motion support, and static hosting.
+
+## 2026-12-13
 - Added quality, room, and making-time guidance.
 - Added delivery-window and reply-channel preferences.
 - Added handmade variation checks and address correction help.
