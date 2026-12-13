@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-13
+- Added quality, room, and making-time guidance.
+- Added delivery-window and reply-channel preferences.
+- Added handmade variation checks and address correction help.
+- Connected story and not-found pages to useful recovery paths.
+
 ## 2026-12-11
 - Added care, budget, pairing, and delivery-planning guidance.
 - Added optional order, callback, and gift-wrapping preferences.

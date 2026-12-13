@@ -52,3 +52,8 @@ The storefront now gives visitors more guidance before ordering, connects care d
 ## Recent guidance
 
 The storefront now gives visitors clearer ways to choose, gift, care for, and plan around Harbor & Hearth pieces while staying a simple semantic HTML prototype.
+
+
+## Current guidance
+
+Visitors can now browse by room, understand how small-batch pieces are checked, and share practical delivery or support preferences through the existing static forms.
