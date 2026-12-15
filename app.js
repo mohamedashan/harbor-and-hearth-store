@@ -114,7 +114,7 @@
     if (title) {
       const toolbar = document.createElement("div");
       toolbar.className = "filter-bar";
-      toolbar.innerHTML = '<label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"><button class="filter-chip is-active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="available">Available</button>';
+      toolbar.innerHTML = '<label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"><button class="filter-chip clear-search" type="button">Clear</button><button class="filter-chip is-active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="available">Available</button>';
       title.after(toolbar);
       const items = [...main.querySelectorAll("li[id]")];
       const search = toolbar.querySelector("#product-search");
@@ -129,6 +129,13 @@
         });
       };
       search.addEventListener("input", filterItems);
+      toolbar.querySelector(".clear-search").addEventListener("click", () => {
+        search.value = "";
+        chips.forEach((button) => button.classList.remove("is-active"));
+        toolbar.querySelector('[data-filter="all"]').classList.add("is-active");
+        filterItems();
+        search.focus();
+      });
       chips.forEach((chip) => chip.addEventListener("click", () => {
         chips.forEach((button) => button.classList.remove("is-active"));
         chip.classList.add("is-active");
