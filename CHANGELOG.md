@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-15
+- Improved mobile menu behavior and system color-theme support.
+- Added clear and empty-result states for product and FAQ search.
+- Added stronger disabled-button, filter-feedback, and checkout review styling.
+- Refined the home hero and storefront interaction guidance.
+
 ## 2026-12-13
 - Added a warm responsive visual system with shared CSS across every page.
 - Added mobile navigation, day/night theme switching, and animated content reveals.
