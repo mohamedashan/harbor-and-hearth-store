@@ -117,16 +117,24 @@
       toolbar.innerHTML = '<label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"><button class="filter-chip clear-search" type="button">Clear</button><button class="filter-chip is-active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="available">Available</button>';
       title.after(toolbar);
       const items = [...main.querySelectorAll("li[id]")];
+      const emptyMessage = document.createElement("p");
+      emptyMessage.className = "filter-empty is-hidden";
+      emptyMessage.textContent = "No pieces match that search yet. Try another word or clear the filters.";
+      toolbar.after(emptyMessage);
       const search = toolbar.querySelector("#product-search");
       const chips = toolbar.querySelectorAll("[data-filter]");
       const filterItems = () => {
         const query = search.value.trim().toLowerCase();
         const filter = toolbar.querySelector(".is-active")?.dataset.filter || "all";
+        let visibleCount = 0;
         items.forEach((item) => {
           const matchesText = item.textContent.toLowerCase().includes(query);
           const matchesFilter = filter === "all" || item.textContent.toLowerCase().includes(filter);
-          item.classList.toggle("is-hidden", !(matchesText && matchesFilter));
+          const visible = matchesText && matchesFilter;
+          item.classList.toggle("is-hidden", !visible);
+          if (visible) visibleCount += 1;
         });
+        emptyMessage.classList.toggle("is-hidden", visibleCount > 0);
       };
       search.addEventListener("input", filterItems);
       toolbar.querySelector(".clear-search").addEventListener("click", () => {
