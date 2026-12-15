@@ -162,9 +162,19 @@
       search.setAttribute("aria-label", "Search frequently asked questions");
       title.after(search);
       search.style.margin = "1rem 0";
+      const faqEmpty = document.createElement("p");
+      faqEmpty.className = "filter-empty is-hidden";
+      faqEmpty.textContent = "No questions match that search. Try a different phrase.";
+      search.after(faqEmpty);
       search.addEventListener("input", () => {
         const query = search.value.toLowerCase();
-        main.querySelectorAll("details").forEach((item) => item.classList.toggle("is-hidden", !item.textContent.toLowerCase().includes(query)));
+        let visibleCount = 0;
+        main.querySelectorAll("details").forEach((item) => {
+          const visible = item.textContent.toLowerCase().includes(query);
+          item.classList.toggle("is-hidden", !visible);
+          if (visible) visibleCount += 1;
+        });
+        faqEmpty.classList.toggle("is-hidden", visibleCount > 0);
       });
     }
   }
