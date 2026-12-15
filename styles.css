@@ -324,3 +324,9 @@ details p { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: wait;
+  opacity: 0.6;
+}
