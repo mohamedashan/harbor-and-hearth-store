@@ -42,6 +42,12 @@
       menuButton.textContent = isOpen ? "Close" : "Menu";
     });
 
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+    }));
+
     const themeButton = actions.querySelector(".theme-toggle");
     const savedTheme = localStorage.getItem("harbor-hearth-theme");
     if (savedTheme) body.dataset.theme = savedTheme;
