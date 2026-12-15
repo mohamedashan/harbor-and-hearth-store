@@ -330,3 +330,19 @@ button[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.6;
 }
+
+.filter-empty {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--sage) 12%, var(--surface));
+  border: 1px dashed var(--sage);
+  border-radius: 14px;
+}
+
+caption {
+  padding: 0.75rem;
+  color: var(--muted);
+  text-align: left;
+  caption-side: top;
+}
