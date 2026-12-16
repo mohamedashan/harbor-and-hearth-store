@@ -233,7 +233,9 @@ main > section:has(> ul) li {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
+main > section:has(> ul) li:hover { border-color: var(--sage); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(36, 52, 45, 0.07); }
 main > section:has(> ul) li a { font-weight: 750; }
 
 article {
