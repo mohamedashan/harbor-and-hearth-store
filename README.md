@@ -1,6 +1,6 @@
 # Harbor & Hearth
 
-A small, semantic HTML-only ecommerce storefront for thoughtfully made home goods.
+A small, semantic HTML storefront with a shared CSS and vanilla JavaScript layer for thoughtfully made home goods.
 
 ## Pages
 
@@ -17,7 +17,7 @@ A small, semantic HTML-only ecommerce storefront for thoughtfully made home good
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve this directory with any static file server. The site intentionally uses no CSS or JavaScript; it relies on semantic HTML, headings, lists, tables, forms, and browser defaults.
+Open `index.html` directly in a browser, or serve this directory with any static file server. The site keeps its content in semantic HTML and uses the shared `styles.css` and `app.js` files for responsive presentation and progressive enhancement.
 
 For a local server with Python, run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`. This mirrors the relative-link behavior used by static hosting more closely than opening files directly.
 
