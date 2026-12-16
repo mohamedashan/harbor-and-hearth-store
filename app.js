@@ -201,10 +201,12 @@
       const feedback = document.createElement("p");
       feedback.className = "form-feedback";
       feedback.setAttribute("role", "status");
+      feedback.setAttribute("tabindex", "-1");
       feedback.textContent = "Thanks — your request is ready for our team. This static demo does not send data, but the form was filled correctly.";
       const oldFeedback = form.querySelector(".form-feedback");
       if (oldFeedback) oldFeedback.remove();
       form.append(feedback);
+      feedback.focus();
     });
   });
 })();
