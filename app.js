@@ -49,16 +49,21 @@
     }));
 
     const themeButton = actions.querySelector(".theme-toggle");
+    const syncThemeLabel = () => {
+      const currentTheme = body.dataset.theme === "night" ? "night" : "day";
+      themeButton.setAttribute("aria-label", `Switch to ${currentTheme === "night" ? "day" : "night"} theme`);
+    };
     const savedTheme = localStorage.getItem("harbor-hearth-theme");
     const prefersNight = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (savedTheme) body.dataset.theme = savedTheme;
     else if (prefersNight) body.dataset.theme = "night";
+    syncThemeLabel();
     themeButton.addEventListener("click", () => {
       const nextTheme = body.dataset.theme === "night" ? "day" : "night";
       if (nextTheme === "day") delete body.dataset.theme;
       else body.dataset.theme = nextTheme;
       localStorage.setItem("harbor-hearth-theme", nextTheme);
-      themeButton.setAttribute("aria-label", `Switch to ${nextTheme === "night" ? "day" : "night"} theme`);
+      syncThemeLabel();
     });
   }
 
