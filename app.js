@@ -42,6 +42,14 @@
       menuButton.textContent = isOpen ? "Close" : "Menu";
     });
 
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+      nav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Menu";
+      menuButton.focus();
+    });
+
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
       nav.classList.remove("is-open");
       menuButton.setAttribute("aria-expanded", "false");
