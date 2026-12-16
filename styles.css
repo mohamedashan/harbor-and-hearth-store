@@ -278,7 +278,7 @@ button, form button {
 }
 button:hover, form button:hover { background: var(--clay); }
 
- table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 14px; }
 th, td { padding: 0.85rem; text-align: left; border-bottom: 1px solid var(--line); }
 th { color: var(--sage-deep); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
@@ -332,6 +332,7 @@ details p { color: var(--muted); }
   main { width: min(100% - 1.25rem, 1120px); padding-top: 2.5rem; }
   main > section:first-child { padding: 2.5rem 1.3rem; }
   article { width: 100%; margin-right: 0; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
   .site-footer { padding: 2rem 1.25rem; }
 }
 
