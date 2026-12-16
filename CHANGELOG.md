@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-16
+- Improved theme-toggle, mobile-menu, basket-count, and form-confirmation accessibility.
+- Added a shared visually-hidden utility and more tactile catalogue item states.
+- Protected narrow-screen tables and added consistent browser theme-color metadata.
+- Updated setup guidance to describe the current CSS and JavaScript layers.
+
 ## 2026-12-15
 - Improved mobile menu behavior and system color-theme support.
 - Added clear and empty-result states for product and FAQ search.
