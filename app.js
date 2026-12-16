@@ -94,7 +94,10 @@
       if (link.closest("footer")) return;
       if (!link.dataset.originalLabel) link.dataset.originalLabel = link.textContent.trim();
       const label = link.dataset.originalLabel;
-      if (/cart/i.test(label)) link.textContent = `Cart (${count})`;
+      if (/cart/i.test(label)) {
+        link.textContent = `Cart (${count})`;
+        link.setAttribute("aria-label", `Cart, ${count} ${count === 1 ? "item" : "items"}`);
+      }
     });
   }
 
