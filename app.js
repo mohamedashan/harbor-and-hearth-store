@@ -138,6 +138,10 @@
       emptyMessage.className = "filter-empty is-hidden";
       emptyMessage.textContent = "No pieces match that search yet. Try another word or clear the filters.";
       toolbar.after(emptyMessage);
+      const resultSummary = document.createElement("p");
+      resultSummary.className = "filter-summary";
+      resultSummary.setAttribute("aria-live", "polite");
+      emptyMessage.after(resultSummary);
       const search = toolbar.querySelector("#product-search");
       const chips = toolbar.querySelectorAll("[data-filter]");
       const filterItems = () => {
@@ -152,6 +156,7 @@
           if (visible) visibleCount += 1;
         });
         emptyMessage.classList.toggle("is-hidden", visibleCount > 0);
+        resultSummary.textContent = `${visibleCount} ${visibleCount === 1 ? "piece" : "pieces"} showing`;
       };
       search.addEventListener("input", filterItems);
       toolbar.querySelector(".clear-search").addEventListener("click", () => {
