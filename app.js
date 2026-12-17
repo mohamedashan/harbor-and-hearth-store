@@ -143,6 +143,7 @@
       resultSummary.setAttribute("aria-live", "polite");
       emptyMessage.after(resultSummary);
       const search = toolbar.querySelector("#product-search");
+      const clearButton = toolbar.querySelector(".clear-search");
       const chips = toolbar.querySelectorAll("[data-filter]");
       chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.classList.contains("is-active"))));
       const filterItems = () => {
@@ -158,9 +159,10 @@
         });
         emptyMessage.classList.toggle("is-hidden", visibleCount > 0);
         resultSummary.textContent = `${visibleCount} ${visibleCount === 1 ? "piece" : "pieces"} showing`;
+        clearButton.disabled = !search.value && filter === "all";
       };
       search.addEventListener("input", filterItems);
-      toolbar.querySelector(".clear-search").addEventListener("click", () => {
+      clearButton.addEventListener("click", () => {
         search.value = "";
         chips.forEach((button) => button.classList.remove("is-active"));
         toolbar.querySelector('[data-filter="all"]').classList.add("is-active");
@@ -173,6 +175,7 @@
         chips.forEach((button) => button.setAttribute("aria-pressed", String(button.classList.contains("is-active"))));
         filterItems();
       }));
+      filterItems();
     }
   }
 
