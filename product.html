@@ -56,7 +56,8 @@
       <form action="checkout.html" method="get">
         <p>
           <label for="quantity">Quantity</label><br>
-          <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric" required>
+          <input id="quantity" name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric" aria-describedby="quantity-help" required>
+          <br><small id="quantity-help">Choose 1–10 mugs for this static demo order.</small>
         </p>
         <p><button type="submit">Add to cart</button></p>
       </form>
