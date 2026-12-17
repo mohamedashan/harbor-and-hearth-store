@@ -283,6 +283,8 @@ th, td { padding: 0.85rem; text-align: left; border-bottom: 1px solid var(--line
 th { color: var(--sage-deep); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
 summary { cursor: pointer; font-weight: 750; }
+summary::marker { color: var(--clay); }
+details[open] summary { color: var(--sage-deep); }
 details { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 details p { color: var(--muted); }
 
