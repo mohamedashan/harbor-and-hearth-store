@@ -144,6 +144,7 @@
       emptyMessage.after(resultSummary);
       const search = toolbar.querySelector("#product-search");
       const chips = toolbar.querySelectorAll("[data-filter]");
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.classList.contains("is-active"))));
       const filterItems = () => {
         const query = search.value.trim().toLowerCase();
         const filter = toolbar.querySelector(".is-active")?.dataset.filter || "all";
@@ -169,6 +170,7 @@
       chips.forEach((chip) => chip.addEventListener("click", () => {
         chips.forEach((button) => button.classList.remove("is-active"));
         chip.classList.add("is-active");
+        chips.forEach((button) => button.setAttribute("aria-pressed", String(button.classList.contains("is-active"))));
         filterItems();
       }));
     }
