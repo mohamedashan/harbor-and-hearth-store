@@ -189,6 +189,12 @@
       search.setAttribute("aria-label", "Search frequently asked questions");
       title.after(search);
       search.style.margin = "1rem 0";
+      const clearFaq = document.createElement("button");
+      clearFaq.type = "button";
+      clearFaq.className = "filter-chip faq-clear";
+      clearFaq.textContent = "Clear search";
+      clearFaq.disabled = true;
+      search.after(clearFaq);
       const faqEmpty = document.createElement("p");
       faqEmpty.className = "filter-empty is-hidden";
       faqEmpty.textContent = "No questions match that search. Try a different phrase.";
@@ -202,6 +208,12 @@
           if (visible) visibleCount += 1;
         });
         faqEmpty.classList.toggle("is-hidden", visibleCount > 0);
+        clearFaq.disabled = !search.value;
+      });
+      clearFaq.addEventListener("click", () => {
+        search.value = "";
+        search.dispatchEvent(new Event("input"));
+        search.focus();
       });
     }
   }
