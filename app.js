@@ -85,7 +85,8 @@
   }
 
   function getCartCount() {
-    return Number(localStorage.getItem(storageKey) || 0);
+    const storedCount = Number.parseInt(localStorage.getItem(storageKey) || "0", 10);
+    return Number.isFinite(storedCount) && storedCount > 0 ? storedCount : 0;
   }
 
   function updateCartLinks() {
