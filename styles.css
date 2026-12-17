@@ -253,6 +253,10 @@ article:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 article h3 { margin-top: 0; }
 article p:last-child { color: var(--clay); font-size: 1.1rem; }
 
+dl { display: grid; grid-template-columns: minmax(7rem, 0.4fr) 1fr; gap: 0.7rem 1.25rem; margin: 1.5rem 0; }
+dt { color: var(--sage-deep); font-weight: 750; }
+dd { margin: 0; }
+
 form, fieldset { border: 0; }
 fieldset { padding: 0; }
 legend { margin-bottom: 1rem; font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; }
@@ -336,6 +340,8 @@ details p { color: var(--muted); }
   main { width: min(100% - 1.25rem, 1120px); padding-top: 2.5rem; }
   main > section:first-child { padding: 2.5rem 1.3rem; }
   article { width: 100%; margin-right: 0; }
+  dl { grid-template-columns: 1fr; gap: 0.2rem; }
+  dd { margin-bottom: 0.75rem; }
   table { display: block; overflow-x: auto; white-space: nowrap; }
   .site-footer { padding: 2rem 1.25rem; }
 }
