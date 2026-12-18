@@ -208,6 +208,10 @@
       faqEmpty.className = "filter-empty is-hidden";
       faqEmpty.textContent = "No questions match that search. Try a different phrase.";
       search.after(faqEmpty);
+      const faqSummary = document.createElement("p");
+      faqSummary.className = "filter-summary";
+      faqSummary.setAttribute("aria-live", "polite");
+      faqEmpty.after(faqSummary);
       search.addEventListener("input", () => {
         const query = search.value.toLowerCase();
         let visibleCount = 0;
@@ -218,12 +222,14 @@
         });
         faqEmpty.classList.toggle("is-hidden", visibleCount > 0);
         clearFaq.disabled = !search.value;
+        faqSummary.textContent = `${visibleCount} ${visibleCount === 1 ? "question" : "questions"} showing`;
       });
       clearFaq.addEventListener("click", () => {
         search.value = "";
         search.dispatchEvent(new Event("input"));
         search.focus();
       });
+      search.dispatchEvent(new Event("input"));
     }
   }
 
