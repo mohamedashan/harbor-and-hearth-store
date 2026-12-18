@@ -331,7 +331,7 @@ details p { color: var(--muted); }
 .filter-chip:disabled { cursor: not-allowed; opacity: 0.45; }
 .filter-summary { margin: -0.6rem 0 1.25rem; color: var(--muted); font-size: 0.88rem; }
 .is-hidden { display: none !important; }
-.form-feedback { margin-top: 1rem; padding: 0.85rem 1rem; color: var(--sage-deep); background: color-mix(in srgb, var(--sage) 22%, var(--surface)); border-radius: 12px; }
+.form-feedback { margin-top: 1rem; padding: 0.85rem 1rem; color: var(--sage-deep); background: color-mix(in srgb, var(--sage) 22%, var(--surface)); border-left: 4px solid var(--sage-deep); border-radius: 12px; }
 
 @media (max-width: 760px) {
   .site-header { flex-wrap: wrap; }
