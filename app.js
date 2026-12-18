@@ -228,6 +228,9 @@
   }
 
   document.querySelectorAll("form").forEach((form) => {
+    form.addEventListener("input", () => {
+      form.querySelector(".form-feedback")?.remove();
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const feedback = document.createElement("p");
