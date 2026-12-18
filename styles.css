@@ -288,7 +288,8 @@ table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius:
 th, td { padding: 0.85rem; text-align: left; border-bottom: 1px solid var(--line); }
 th { color: var(--sage-deep); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-summary { cursor: pointer; font-weight: 750; }
+summary { cursor: pointer; font-weight: 750; border-radius: 8px; }
+summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--clay) 45%, transparent); outline-offset: 5px; }
 summary::marker { color: var(--clay); }
 details[open] summary { color: var(--sage-deep); }
 details { padding: 1rem 0; border-bottom: 1px solid var(--line); }
