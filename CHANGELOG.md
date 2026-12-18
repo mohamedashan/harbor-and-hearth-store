@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-18
+- Kept manual and system color themes synchronized without overriding visitor choices.
+- Added live result counts and clearer reset states for product and FAQ search.
+- Improved form feedback, autofill hints, spacing, and keyboard focus treatment.
+
 ## 2026-12-16
 - Improved theme-toggle, mobile-menu, basket-count, and form-confirmation accessibility.
 - Added a shared visually-hidden utility and more tactile catalogue item states.
