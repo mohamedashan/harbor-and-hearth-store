@@ -57,15 +57,22 @@
     }));
 
     const themeButton = actions.querySelector(".theme-toggle");
+    const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     const syncThemeLabel = () => {
       const currentTheme = body.dataset.theme === "night" ? "night" : "day";
       themeButton.setAttribute("aria-label", `Switch to ${currentTheme === "night" ? "day" : "night"} theme`);
     };
     const savedTheme = localStorage.getItem("harbor-hearth-theme");
-    const prefersNight = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const prefersNight = themeMedia?.matches;
     if (savedTheme) body.dataset.theme = savedTheme;
     else if (prefersNight) body.dataset.theme = "night";
     syncThemeLabel();
+    themeMedia?.addEventListener("change", (event) => {
+      if (localStorage.getItem("harbor-hearth-theme")) return;
+      if (event.matches) body.dataset.theme = "night";
+      else delete body.dataset.theme;
+      syncThemeLabel();
+    });
     themeButton.addEventListener("click", () => {
       const nextTheme = body.dataset.theme === "night" ? "day" : "night";
       if (nextTheme === "day") delete body.dataset.theme;
