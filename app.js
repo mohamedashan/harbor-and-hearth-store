@@ -117,7 +117,9 @@
     toast.setAttribute("role", "status");
     toast.textContent = message;
     document.body.append(toast);
-    window.setTimeout(() => toast.remove(), 2800);
+    window.setTimeout(() => {
+      if (toast.isConnected) toast.remove();
+    }, 2800);
   }
 
   document.querySelectorAll('a[href="checkout.html"]').forEach((link) => {
