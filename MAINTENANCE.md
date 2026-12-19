@@ -7,6 +7,7 @@ Harbor & Hearth is a deliberately small static site. Keep changes easy to review
 - Preview the site through a local HTTP server so relative links and the 404 page can be checked.
 - Test every form with keyboard-only navigation and confirm each control has a visible label.
 - Check that page titles, descriptions, headings, and navigation links still describe the page accurately.
+- Replace the example origin in `robots.txt` and `sitemap.xml` with the real deployed site URL before publishing.
 - Update `CHANGELOG.md` when a change affects customers, contributors, or hosting.
 - Keep the site free of build steps, tracking scripts, and dependencies unless the project direction changes intentionally.
 
