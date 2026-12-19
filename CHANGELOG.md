@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-19
+- Hardened theme and basket preferences for restricted browser storage and older listeners.
+- Clarified toast announcements, search reset behavior, mobile header actions, and form contrast.
+- Improved not-found recovery navigation and exposed sitemap metadata across storefront pages.
+
 ## 2026-12-18
 - Kept manual and system color themes synchronized without overriding visitor choices.
 - Added live result counts and clearer reset states for product and FAQ search.
