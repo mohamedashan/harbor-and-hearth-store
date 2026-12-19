@@ -176,7 +176,7 @@
         });
         emptyMessage.classList.toggle("is-hidden", visibleCount > 0);
         resultSummary.textContent = `${visibleCount} ${visibleCount === 1 ? "piece" : "pieces"} showing`;
-        clearButton.disabled = !search.value && filter === "all";
+        clearButton.disabled = !query && filter === "all";
       };
       search.addEventListener("input", filterItems);
       clearButton.addEventListener("click", () => {
