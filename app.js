@@ -73,12 +73,14 @@
     if (savedTheme) body.dataset.theme = savedTheme;
     else if (prefersNight) body.dataset.theme = "night";
     syncThemeLabel();
-    themeMedia?.addEventListener("change", (event) => {
+    const handleThemeChange = (event) => {
       if (readStorage("harbor-hearth-theme")) return;
       if (event.matches) body.dataset.theme = "night";
       else delete body.dataset.theme;
       syncThemeLabel();
-    });
+    };
+    if (themeMedia?.addEventListener) themeMedia.addEventListener("change", handleThemeChange);
+    else themeMedia?.addListener?.(handleThemeChange);
     themeButton.addEventListener("click", () => {
       const nextTheme = body.dataset.theme === "night" ? "day" : "night";
       if (nextTheme === "day") delete body.dataset.theme;
