@@ -5,6 +5,12 @@
   const footer = document.querySelector("footer");
   const main = document.querySelector("main");
   const storageKey = "harbor-hearth-cart-count";
+  const readStorage = (key) => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const writeStorage = (key, value) => {
+    try { localStorage.setItem(key, value); } catch { /* Keep the demo usable without storage. */ }
+  };
 
   body.classList.add("storefront-page");
   if (header) header.classList.add("site-header");
@@ -62,13 +68,13 @@
       const currentTheme = body.dataset.theme === "night" ? "night" : "day";
       themeButton.setAttribute("aria-label", `Switch to ${currentTheme === "night" ? "day" : "night"} theme`);
     };
-    const savedTheme = localStorage.getItem("harbor-hearth-theme");
+    const savedTheme = readStorage("harbor-hearth-theme");
     const prefersNight = themeMedia?.matches;
     if (savedTheme) body.dataset.theme = savedTheme;
     else if (prefersNight) body.dataset.theme = "night";
     syncThemeLabel();
     themeMedia?.addEventListener("change", (event) => {
-      if (localStorage.getItem("harbor-hearth-theme")) return;
+      if (readStorage("harbor-hearth-theme")) return;
       if (event.matches) body.dataset.theme = "night";
       else delete body.dataset.theme;
       syncThemeLabel();
@@ -77,7 +83,7 @@
       const nextTheme = body.dataset.theme === "night" ? "day" : "night";
       if (nextTheme === "day") delete body.dataset.theme;
       else body.dataset.theme = nextTheme;
-      localStorage.setItem("harbor-hearth-theme", nextTheme);
+      writeStorage("harbor-hearth-theme", nextTheme);
       syncThemeLabel();
     });
   }
@@ -92,7 +98,7 @@
   }
 
   function getCartCount() {
-    const storedCount = Number.parseInt(localStorage.getItem(storageKey) || "0", 10);
+    const storedCount = Number.parseInt(readStorage(storageKey) || "0", 10);
     return Number.isFinite(storedCount) && storedCount > 0 ? storedCount : 0;
   }
 
@@ -128,7 +134,7 @@
       const label = link.textContent.toLowerCase();
       if (label.includes("checkout") || label.includes("cart")) return;
       event.preventDefault();
-      localStorage.setItem(storageKey, String(getCartCount() + 1));
+      writeStorage(storageKey, String(getCartCount() + 1));
       updateCartLinks();
       showToast("Added to your basket. You can review it at checkout.");
     });
