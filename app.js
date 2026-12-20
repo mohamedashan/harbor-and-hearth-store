@@ -119,9 +119,12 @@
 
   window.addEventListener("storage", (event) => {
     if (event.key === storageKey) updateCartLinks();
-    if (event.key === "harbor-hearth-theme" && event.newValue) {
-      body.dataset.theme = event.newValue;
-      document.querySelector(".theme-toggle")?.setAttribute("aria-label", `Switch to ${event.newValue === "night" ? "day" : "night"} theme`);
+    if (event.key === "harbor-hearth-theme") {
+      if (event.newValue) body.dataset.theme = event.newValue;
+      else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) body.dataset.theme = "night";
+      else delete body.dataset.theme;
+      const currentTheme = body.dataset.theme === "night" ? "night" : "day";
+      document.querySelector(".theme-toggle")?.setAttribute("aria-label", `Switch to ${currentTheme === "night" ? "day" : "night"} theme`);
     }
   });
 
