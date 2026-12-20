@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-20
+- Synchronized basket and theme preferences across open storefront tabs.
+- Added clearer product-filter semantics, disabled-control feedback, and linked FAQ highlighting.
+- Refined semantic dividers and recorded the latest storefront polish.
+
 ## 2026-12-19
 - Hardened theme and basket preferences for restricted browser storage and older listeners.
 - Clarified toast announcements, search reset behavior, mobile header actions, and form contrast.
