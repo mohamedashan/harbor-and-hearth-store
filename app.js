@@ -161,6 +161,8 @@
     if (title) {
       const toolbar = document.createElement("div");
       toolbar.className = "filter-bar";
+      toolbar.setAttribute("role", "group");
+      toolbar.setAttribute("aria-label", "Filter products");
       toolbar.innerHTML = '<label class="visually-hidden" for="product-search">Search products</label><input id="product-search" type="search" placeholder="Search the collection..." aria-label="Search products"><button class="filter-chip clear-search" type="button">Clear</button><button class="filter-chip is-active" type="button" data-filter="all">All</button><button class="filter-chip" type="button" data-filter="available">Available</button>';
       title.after(toolbar);
       const items = [...main.querySelectorAll("li[id]")];
@@ -173,6 +175,7 @@
       resultSummary.setAttribute("aria-live", "polite");
       emptyMessage.after(resultSummary);
       const search = toolbar.querySelector("#product-search");
+      search.setAttribute("aria-controls", "main-content");
       const clearButton = toolbar.querySelector(".clear-search");
       const chips = toolbar.querySelectorAll("[data-filter]");
       chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.classList.contains("is-active"))));
