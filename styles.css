@@ -293,6 +293,7 @@ summary { cursor: pointer; font-weight: 750; border-radius: 8px; }
 summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--clay) 45%, transparent); outline-offset: 5px; }
 summary::marker { color: var(--clay); }
 details[open] summary { color: var(--sage-deep); }
+details:target { padding-right: 0.75rem; padding-left: 0.75rem; background: color-mix(in srgb, var(--sage) 12%, transparent); border-radius: 12px; }
 details { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 details p { color: var(--muted); }
 
