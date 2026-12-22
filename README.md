@@ -63,6 +63,8 @@ Visitors can now browse by room, understand how small-batch pieces are checked, 
 
 The storefront now includes a responsive shared design system in `styles.css` and a dependency-free interaction layer in `app.js`. Visitors can use the mobile menu, switch themes, search the collection and FAQ, add items to a local basket count, and receive clear static-form feedback.
 
+Theme and basket preferences tolerate restricted browser storage and stay synchronized across open tabs. Search controls expose live result summaries, while FAQ and product filters retain keyboard-friendly semantics.
+
 
 ## Interaction details
 
