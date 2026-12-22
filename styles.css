@@ -204,6 +204,7 @@ h1, h2, h3 {
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1.12;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 h1 { max-width: 13ch; margin: 0.45rem 0 1rem; font-size: clamp(2.7rem, 8vw, 5.8rem); }
 h2 { margin-top: 0; font-size: clamp(1.55rem, 3vw, 2.25rem); }
