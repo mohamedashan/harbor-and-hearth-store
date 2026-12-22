@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --ink: #24342d;
   --muted: #6b756d;
   --paper: #fbfaf6;
@@ -12,6 +13,7 @@
 }
 
 [data-theme="night"] {
+  color-scheme: dark;
   --ink: #edf3eb;
   --muted: #aebbae;
   --paper: #17211c;
