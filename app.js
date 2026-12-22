@@ -221,6 +221,7 @@
       search.id = "faq-search";
       search.placeholder = "Search questions...";
       search.setAttribute("aria-label", "Search frequently asked questions");
+      search.setAttribute("aria-controls", "main-content");
       title.after(search);
       search.style.margin = "1rem 0";
       const clearFaq = document.createElement("button");
@@ -235,7 +236,9 @@
       search.after(faqEmpty);
       const faqSummary = document.createElement("p");
       faqSummary.className = "filter-summary";
+      faqSummary.id = "faq-search-summary";
       faqSummary.setAttribute("aria-live", "polite");
+      search.setAttribute("aria-describedby", faqSummary.id);
       faqEmpty.after(faqSummary);
       search.addEventListener("input", () => {
         const query = search.value.toLowerCase();
