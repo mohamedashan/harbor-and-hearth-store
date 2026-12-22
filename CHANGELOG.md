@@ -1,4 +1,9 @@
 # Changelog
+## 2026-12-22
+- Refreshed basket state on page return and aligned native controls with the active theme.
+- Added stronger FAQ search relationships, anchored-content spacing, and balanced responsive headings.
+- Expanded contributor guidance for cross-tab state review and documented the latest resilience work.
+
 ## 2026-12-20
 - Synchronized basket and theme preferences across open storefront tabs.
 - Added clearer product-filter semantics, disabled-control feedback, and linked FAQ highlighting.
