@@ -264,7 +264,7 @@ dt { color: var(--sage-deep); font-weight: 750; }
 dd { margin: 0; }
 
 form, fieldset { border: 0; }
-fieldset { padding: 0; }
+fieldset { min-inline-size: 0; padding: 0; }
 legend { margin-bottom: 1rem; font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; }
 form > p { margin: 0 0 1.15rem; }
 label { font-weight: 650; }
