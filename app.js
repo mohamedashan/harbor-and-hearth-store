@@ -127,6 +127,7 @@
       document.querySelector(".theme-toggle")?.setAttribute("aria-label", `Switch to ${currentTheme === "night" ? "day" : "night"} theme`);
     }
   });
+  window.addEventListener("pageshow", updateCartLinks);
 
   function showToast(message) {
     const existing = document.querySelector(".toast");
